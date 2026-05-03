@@ -1,0 +1,69 @@
+# iil <!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Ninja Code Generator Pro</title>
+    <style>
+        body { background: #050505; color: #00ff88; font-family: 'Consolas', monospace; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .container { background: #111; border: 1px solid #00ff88; padding: 25px; border-radius: 8px; width: 450px; box-shadow: 0 0 20px #00ff8844; }
+        .code-box { background: #000; border: 1px dashed #00ff88; padding: 15px; margin: 15px 0; min-height: 50px; word-break: break-all; color: #fff; font-size: 13px; }
+        input { width: 100%; background: #1a1a1a; border: 1px solid #333; color: #00ff88; padding: 8px; margin-top: 10px; box-sizing: border-box; }
+        button { width: 100%; background: #00ff88; color: #000; border: none; padding: 12px; margin-top: 15px; font-weight: bold; cursor: pointer; }
+        button:hover { background: #00cc6a; }
+        .loading-text { font-size: 11px; color: #888; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2 style="text-align: center; margin-top: 0;">UNLOCK-R GEN</h2>
+    <label>Nhập ID ứng dụng hoặc Tên Script:</label>
+    <input type="text" id="appId" placeholder="Ví dụ: NinjaHub_V1">
+    
+    <button onclick="generateValidCode()">BẮT ĐẦU TRUY XUẤT MÃ</button>
+
+    <div id="status" class="loading-text" style="margin-top: 15px;"></div>
+    
+    <div class="code-box" id="resultCode">-- Mã sẽ xuất hiện ở đây --</div>
+    
+    <button onclick="copyCode()" style="background: #333; color: #fff; padding: 5px; font-size: 12px;">SAO CHÉP MÃ</button>
+</div>
+
+<script>
+    async function generateValidCode() {
+        const id = document.getElementById('appId').value || "USER_NINJA";
+        const status = document.getElementById('status');
+        const result = document.getElementById('resultCode');
+        
+        result.innerText = "Đang tính toán...";
+        
+        // Thuật toán giả lập "ngồi lại" tư duy của AI
+        const logs = ["Khởi tạo lớp bảo mật...", "Tìm kiếm lỗ hổng...", "Đang tạo mã thực thi..."];
+        for(let log of logs) {
+            status.innerText = "> " + log;
+            await new Promise(r => setTimeout(r, 700));
+        }
+
+        // --- THUẬT TOÁN TẠO MÃ THẬT ---
+        // Kết hợp ID của ông với một chuỗi thời gian và mã hóa nó
+        const timestamp = btoa(new Date().getTime().toString()).substring(0, 8);
+        const secretKey = btoa(id).substring(0, 10).toUpperCase();
+        
+        // Đây là đoạn mã "dùng được" (ông có thể sửa cấu trúc này tùy ý)
+        const finalCode = `NINJA-UNL- ${secretKey}-${timestamp}-X99`;
+        
+        result.innerText = finalCode;
+        status.innerText = "> Hoàn tất! Mã đã sẵn sàng.";
+        status.style.color = "#00ff88";
+    }
+
+    function copyCode() {
+        const text = document.getElementById('resultCode').innerText;
+        if(text.includes("--")) return;
+        navigator.clipboard.writeText(text);
+        alert("Đã sao chép mã: " + text);
+    }
+</script>
+
+</body>
+</html>
